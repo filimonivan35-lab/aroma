@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AROMA — Specialty Coffee</title>
+<meta name="description" content="AROMA — specialty coffee. Single origin, slow roasted, small batch.">
+<meta name="theme-color" content="#0a0805">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="nav">
+    <a href="#hero" class="nav-logo">
+        <span class="logo-mark">◐</span>
+        <span class="logo-text">AROMA</span>
+    </a>
+    <div class="nav-pills">
+        <a href="#hero" class="nav-pill active"><span>Story</span></a>
+        <a href="#about" class="nav-pill"><span>About</span></a>
+        <a href="#menu" class="nav-pill"><span>Menu</span></a>
+        <a href="#gallery" class="nav-pill"><span>Space</span></a>
+        <a href="#visit" class="nav-pill"><span>Visit</span></a>
+    </div>
+    <button class="nav-cta" type="button">Reserve →</button>
+</nav>
+
+<section id="hero" class="section hero">
+    <div class="hero-stage">
+        <div class="hero-media">
+            <video id="hero-video" class="hero-video" muted playsinline preload="auto" aria-label="AROMA — налив кофе">
+                <source src="assets/videos/hero-pour.mp4" type="video/mp4">
+            </video>
+            <div class="hero-vignette"></div>
+        </div>
+        <div class="hero-copy">
+            <p class="eyebrow">SPECIALTY COFFEE · EST. 2019</p>
+            <h1 class="hero-title">
+                <span class="line">Made to</span>
+                <span class="line italic">move.</span>
+            </h1>
+            <p class="hero-lead">Single origin. Slow roasted. Small batch — poured the moment you ask.</p>
+            <a href="#menu" class="btn-solid">Find a café</a>
+        </div>
+        <div class="scroll-cue"><span>scroll</span><i></i></div>
+    </div>
+</section>
+
+<section id="about" class="section about">
+    <div class="about-grid">
+        <div class="about-media reveal">
+            <img src="assets/images/interior-1.jpg" alt="Интерьер AROMA" loading="lazy">
+        </div>
+        <div class="about-text">
+            <p class="eyebrow reveal">OUR STORY</p>
+            <h2 class="reveal">From a quiet corner<br>to a <span class="italic">morning ritual.</span></h2>
+            <p class="reveal">AROMA began as a single roaster and a stubborn idea: that coffee should slow the day down, not speed it up. We cup every lot ourselves, roast in small batches, and pull each shot to order.</p>
+            <p class="reveal">No rush. No shortcuts. Just warmth, light, and a cup worth lingering over.</p>
+            <div class="about-stats">
+                <div class="stat reveal"><b>12</b><span>origins on bar</span></div>
+                <div class="stat reveal"><b>48h</b><span>rest after roast</span></div>
+                <div class="stat reveal"><b>1</b><span>cup at a time</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="brew" class="section brew">
+    <div class="brew-stage">
+        <video id="brew-video" class="brew-video" muted playsinline preload="auto" aria-label="Эспрессо">
+            <source src="assets/videos/brew-espresso.mp4" type="video/mp4">
+        </video>
+        <div class="brew-copy">
+            <p class="eyebrow">PULLED TO ORDER</p>
+            <h2 class="reveal">Every shot<br>is <span class="italic">fresh.</span></h2>
+        </div>
+    </div>
+</section>
+
+<section id="menu" class="section menu">
+    <div class="menu-head">
+        <p class="eyebrow reveal">THE MENU</p>
+        <h2 class="reveal">Small plates,<br><span class="italic">big flavors.</span></h2>
+    </div>
+    <div class="menu-tabs reveal">
+        <button class="tab active" type="button" data-cat="all">All</button>
+        <button class="tab" type="button" data-cat="drink">Drinks</button>
+        <button class="tab" type="button" data-cat="food">Food</button>
+        <button class="tab" type="button" data-cat="sweet">Sweets</button>
+    </div>
+    <div class="menu-grid">
+        <article class="dish reveal" data-cat="drink">
+            <img src="assets/images/menu-1.jpg" alt="Cappuccino" loading="lazy">
+            <div class="dish-body">
+                <div class="dish-top"><h3>Cappuccino</h3><span class="price">4.50 €</span></div>
+                <p>Double ristretto, silk-steamed milk, dusted cocoa.</p>
+                <span class="tag">signature</span>
+            </div>
+        </article>
+        <article class="dish reveal" data-cat="sweet">
+            <img src="assets/images/menu-2.jpg" alt="Croissant" loading="lazy">
+            <div class="dish-body">
+                <div class="dish-top"><h3>Butter Croissant</h3><span class="price">3.20 €</span></div>
+                <p>72-hour laminated, baked golden every morning.</p>
+                <span class="tag">baked daily</span>
+            </div>
+        </article>
+        <article class="dish reveal" data-cat="food">
+            <img src="assets/images/menu-3.jpg" alt="Avocado toast" loading="lazy">
+            <div class="dish-body">
+                <div class="dish-top"><h3>Avocado Toast</h3><span class="price">8.90 €</span></div>
+                <p>Sourdough, smashed avocado, chili, lemon, sea salt.</p>
+                <span class="tag">brunch</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="gallery" class="section gallery">
+    <p class="eyebrow reveal">THE SPACE</p>
+    <h2 class="gallery-title reveal">slow mornings,<br>warm corners,<br><span class="italic">and nowhere to be.</span></h2>
+    <div class="gallery-grid">
+        <figure class="g-item tall reveal"><img src="assets/images/interior-2.jpg" alt="" loading="lazy"><figcaption>The bar</figcaption></figure>
+        <figure class="g-item reveal"><img src="assets/images/interior-3.jpg" alt="" loading="lazy"><figcaption>Window seat</figcaption></figure>
+        <figure class="g-item wide reveal"><img src="assets/images/interior-1.jpg" alt="" loading="lazy"><figcaption>Golden hour</figcaption></figure>
+    </div>
+</section>
+
+<section id="visit" class="section visit">
+    <div class="visit-grid">
+        <div class="visit-text">
+            <p class="eyebrow reveal">VISIT US</p>
+            <h2 class="reveal">Come sit with<br>us a <span class="italic">while.</span></h2>
+            <p class="reveal">Tucked between a flower shop and an old record store. Push the wooden door, breathe in, and pick a window seat if you can.</p>
+            <div class="visit-info">
+                <div class="vi reveal"><span>Address</span><b>Neubaugasse 23<br>1070 Vienna</b></div>
+                <div class="vi reveal"><span>Hours</span><b>Wed — Sun<br>07:30 — 18:00</b></div>
+                <div class="vi reveal"><span>Contact</span><b>+43 1 234 5678<br>hello@aroma.coffee</b></div>
+            </div>
+            <a href="#" class="btn-line reveal">Reserve a table →</a>
+        </div>
+        <div class="visit-media reveal">
+            <img src="assets/images/interior-2.jpg" alt="AROMA interior" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="foot-top">
+        <div class="foot-brand">
+            <span class="logo-mark">◐</span><span class="logo-text">AROMA</span>
+            <p>Specialty coffee, roasted and pulled with patience.</p>
+        </div>
+        <div class="foot-cols">
+            <div><h4>Explore</h4><ul><li><a href="#about">Our story</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">The space</a></li><li><a href="#visit">Visit</a></li></ul></div>
+            <div><h4>Follow</h4><ul><li><a href="#" rel="noopener noreferrer">Instagram</a></li><li><a href="#" rel="noopener noreferrer">TikTok</a></li><li><a href="#" rel="noopener noreferrer">Newsletter</a></li></ul></div>
+        </div>
+    </div>
+    <div class="foot-bottom">
+        <p>© 2026 AROMA. All rights reserved.</p>
+        <button class="to-top" type="button">Back to top ↑</button>
+    </div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
