@@ -46,7 +46,7 @@ function scrubVideo(video, triggerSel, pinSel, end){
 scrubVideo(heroV, '#hero', '.hero-stage', '+=200%');
 scrubVideo(brewV, '#brew', '.brew-stage', '+=100%');
 
-/* ===== Плавающий индикатор ===== */
+/* Плавающий индикатор */
 function makeSlidingIndicator(container, selector, opts = {}){
     if(!container) return null;
     const ind = document.createElement('div');
@@ -63,7 +63,6 @@ function makeSlidingIndicator(container, selector, opts = {}){
         if(!el) return;
         const cRect = container.getBoundingClientRect();
         const eRect = el.getBoundingClientRect();
-        // Учитываем горизонтальный скролл контейнера (мобильные)
         const scrollLeft = container.scrollLeft || 0;
         const top  = eRect.top  - cRect.top;
         const left = eRect.left - cRect.left + scrollLeft;
@@ -82,20 +81,17 @@ function makeSlidingIndicator(container, selector, opts = {}){
         if(active) moveTo(active);
     };
 
-    // Клик по item
     items().forEach(item => {
         item.addEventListener('click', () => {
             items().forEach(x => x.classList.remove('active'));
             item.classList.add('active');
             moveTo(item);
-            // На мобильных прокрутить активный item в центр
             if(window.innerWidth <= 768){
                 item.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
             }
         });
     });
 
-    // Пересчёт при ресайзе и при скролле контейнера
     const onResize = () => {
         const active = container.querySelector(`${selector}.active`);
         if(active) moveTo(active, true);
@@ -103,7 +99,6 @@ function makeSlidingIndicator(container, selector, opts = {}){
     window.addEventListener('resize', onResize);
     container.addEventListener('scroll', onResize, {passive:true});
 
-    // Первичная установка
     requestAnimationFrame(() => update());
 
     return { update, moveTo };
@@ -112,19 +107,21 @@ function makeSlidingIndicator(container, selector, opts = {}){
 const navIndicator  = makeSlidingIndicator(document.querySelector('.nav-pills'), '.nav-pill');
 const menuIndicator = makeSlidingIndicator(document.querySelector('.menu-tabs'), '.tab');
 
-/* ===== Reveal on scroll ===== */
-gsap.utils.toArray('.reveal').forEach(el=>{
-    gsap.from(el,{opacity:0,y:28,duration:.9,ease:'power3.out',
-        scrollTrigger:{trigger:el,start:'top 85%'}});
-});
+/* Reveal on scroll — отключаем на мобильном, чтобы не дергалось */
+if(window.innerWidth > 768){
+    gsap.utils.toArray('.reveal').forEach(el=>{
+        gsap.from(el,{opacity:0,y:28,duration:.9,ease:'power3.out',
+            scrollTrigger:{trigger:el,start:'top 85%'}});
+    });
+}
 
-/* ===== Табы меню (фильтрация) ===== */
+/* Табы меню */
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     const c = t.dataset.cat;
     document.querySelectorAll('.dish').forEach(d=>d.classList.toggle('hide', c!=='all' && d.dataset.cat!==c));
 }));
 
-/* ===== Scrollspy ===== */
+/* Scrollspy */
 const secs = [...document.querySelectorAll('.section[id]')];
 const pills = [...document.querySelectorAll('.nav-pill')];
 
@@ -146,7 +143,7 @@ secs.forEach(sec=>{
     });
 });
 
-/* ===== Плавный скролл ===== */
+/* Плавный скролл */
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
     a.addEventListener('click', e=>{
         const href = a.getAttribute('href');
@@ -163,5 +160,4 @@ document.querySelector('.to-top').addEventListener('click',()=>{
     window.scrollTo({top:0,behavior:'smooth'});
 });
 
-/* Пересчёт после загрузки картинок */
 window.addEventListener('load', ()=> ScrollTrigger.refresh());

@@ -16,7 +16,7 @@ button{font-family:inherit;cursor:pointer}
 h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line-height:1.04;letter-spacing:-.01em}
 .section{position:relative;padding:var(--sec) var(--pad)}
 
-/* ===== NAV ===== */
+/* NAV */
 .nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:clamp(.8rem,2vw,1.1rem) var(--pad);background:linear-gradient(180deg,rgba(10,8,5,.92),transparent);padding-top:calc(clamp(.8rem,2vw,1.1rem) + env(safe-area-inset-top,0))}
 .nav-logo{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--cream)}
 .logo-mark{color:var(--gold);font-size:1.4rem}
@@ -28,7 +28,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .nav-cta{background:var(--gold);color:var(--bg);border:0;padding:.6rem 1.4rem;border-radius:999px;font-size:.8rem;font-weight:600;transition:.3s;min-height:40px;white-space:nowrap}
 .nav-cta:hover{background:var(--gold-soft);transform:translateY(-2px)}
 
-/* ===== HERO ===== */
+/* HERO */
 .hero{padding:0;background:var(--bg)}
 .hero-stage{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:calc(var(--sec) + 4rem) var(--pad) var(--sec)}
 .hero-media{position:absolute;inset:0;overflow:hidden}
@@ -42,11 +42,11 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .btn-solid{display:inline-block;background:var(--cream);color:var(--bg);padding:.9rem 1.8rem;border-radius:999px;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:.3s}
 .btn-solid:hover{background:var(--gold);transform:translateY(-2px)}
 .scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);z-index:2;transition:opacity .4s}
-.scroll-cue.hidden{opacity:0}
+.scroll-cue.hidden{opacity:0;pointer-events:none}
 .scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2s infinite}
 @keyframes cue{0%,100%{opacity:.3}50%{opacity:1}}
 
-/* ===== ABOUT ===== */
+/* ABOUT */
 .about{background:var(--bg2)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;max-width:1200px;margin:0 auto}
 .about-media{border-radius:18px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
@@ -57,7 +57,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .stat b{font-family:var(--disp);font-size:2.6rem;color:var(--gold);display:block;line-height:1}
 .stat span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-/* ===== BREW ===== */
+/* BREW */
 .brew{padding:0;background:var(--bg)}
 .brew-stage{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .brew-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -65,7 +65,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .brew-copy{position:relative;z-index:2;padding:0 var(--pad);max-width:600px;margin-right:auto}
 .brew-copy h2{margin-top:.8rem}
 
-/* ===== MENU ===== */
+/* MENU */
 .menu{background:var(--bg2)}
 .menu-head{max-width:1200px;margin:0 auto 3rem}
 .menu-head h2{margin-top:.8rem}
@@ -85,7 +85,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .tag{display:inline-block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem}
 .dish.hide{display:none}
 
-/* ===== GALLERY ===== */
+/* GALLERY */
 .gallery{background:var(--bg)}
 .gallery-title{max-width:900px;margin:1rem auto 3rem;text-align:center}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:1200px;margin:0 auto}
@@ -96,7 +96,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .g-item figcaption{position:absolute;left:1.2rem;bottom:1rem;font-family:var(--disp);font-style:italic;color:var(--cream);font-size:1.1rem;text-shadow:0 2px 10px rgba(0,0,0,.7);z-index:2}
 .g-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,8,5,.7))}
 
-/* ===== VISIT ===== */
+/* VISIT */
 .visit{background:var(--bg2)}
 .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center;max-width:1200px;margin:0 auto}
 .visit-text h2{margin:1rem 0 1.4rem}
@@ -109,7 +109,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .visit-media{border-radius:18px;overflow:hidden;aspect-ratio:4/5}
 .visit-media img{width:100%;height:100%;object-fit:cover}
 
-/* ===== FOOTER ===== */
+/* FOOTER */
 .footer{background:var(--bg);border-top:1px solid var(--line);padding:4rem var(--pad) 2rem}
 .foot-top{display:grid;grid-template-columns:1fr 2fr;gap:3rem;max-width:1200px;margin:0 auto 3rem}
 .foot-brand{display:flex;flex-direction:column;gap:.5rem;max-width:300px}
@@ -123,21 +123,18 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 .to-top{background:transparent;border:1px solid var(--line);color:var(--cream);padding:.5rem 1rem;border-radius:999px;font-size:.75rem;transition:.3s}
 .to-top:hover{border-color:var(--gold);color:var(--gold)}
 
-/* ===== REVEAL ===== */
+/* REVEAL */
 .reveal{opacity:1;transform:none}
 
-/* ===== INDIKATOR ===== */
+/* INDIKATOR */
 .indicator{position:absolute;top:0;left:0;width:0;height:0;border-radius:999px;background:var(--gold);pointer-events:none;z-index:0;will-change:transform,width,height}
 
-/* ===== АДАПТИВ ===== */
-
-/* Большие экраны */
+/* АДАПТИВ */
 @media(min-width:1440px){
     .menu-grid{grid-template-columns:repeat(3,1fr);gap:2rem}
     .gallery-grid{gap:1.5rem}
 }
 
-/* Планшеты */
 @media(max-width:1100px){
     .nav-pill span{display:none}
     .nav-pill{padding:.5rem .8rem}
@@ -149,7 +146,6 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
     .visit-info{grid-template-columns:repeat(2,1fr)}
 }
 
-/* Маленькие планшеты / большие телефоны */
 @media(max-width:768px){
     .nav{padding:.8rem 1.25rem;padding-top:calc(.8rem + env(safe-area-inset-top,0))}
     .nav-cta{display:none}
@@ -165,9 +161,16 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
     .about-stats{gap:1.5rem}
     .hero-stage,.brew-stage{min-height:100vh}
     .foot-cols{grid-template-columns:1fr 1fr}
+    
+    /* Видео на мобильном — показываем целиком без обрезки */
+    .hero-video,.brew-video{object-fit:contain;background:var(--bg)}
+    
+    /* Scroll-snap для мобильных */
+    html{scroll-snap-type:y mandatory}
+    .section{scroll-snap-align:start}
+    .hero,.brew{scroll-snap-align:none} /* отключаем для pinned секций */
 }
 
-/* Маленькие телефоны */
 @media(max-width:480px){
     :root{--pad:1rem;--sec:3.5rem}
     .hero-title{font-size:clamp(2.4rem,13vw,3.5rem)}
@@ -177,21 +180,18 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
     .dish-body{padding:1.1rem}
 }
 
-/* Очень маленькие экраны */
 @media(max-width:360px){
     .hero-title{font-size:2.2rem}
     .nav-pill{padding:.4rem .6rem;font-size:.72rem}
     .tab{padding:.45rem 1rem;font-size:.72rem}
 }
 
-/* Hover только для устройств с мышью */
 @media(hover:none){
     .dish:hover{transform:none;border-color:var(--line)}
     .g-item:hover img{transform:none}
     .btn-solid:hover,.nav-cta:hover,.to-top:hover{transform:none}
 }
 
-/* Предпочтение уменьшенной анимации */
 @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -199,11 +199,9 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
     .indicator{transition:none!important}
 }
 
-/* Safe areas */
 @supports(padding-bottom:env(safe-area-inset-bottom)){
     .footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
     .nav{padding-bottom:calc(clamp(.8rem,2vw,1.1rem) + env(safe-area-inset-bottom,0))}
 }
 
-/* Фон-подложка для стадий видео */
 .hero-stage,.brew-stage{background:#141008}
