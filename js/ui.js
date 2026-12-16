@@ -12,30 +12,31 @@ function scrubVideo(video, triggerSel, pinSel, end){
     if(!video) return;
     let created = false;
     let lastTime = 0;
-    
+
     const setProgress = p => {
         if(!video.duration || isNaN(video.duration)) return;
         const t = (TRIM + p * (1 - TRIM * 2)) * video.duration;
-        if(isFinite(t) && Math.abs(t - lastTime) > 0.05){
+        if(isFinite(t) && Math.abs(t - lastTime) > 0.04){
             lastTime = t;
-            video.currentTime = t;
+            try { video.currentTime = t; } catch(e){}
         }
     };
-    
+
     const run = () => {
         if(created) return;
         if(!video.duration || isNaN(video.duration)) return;
         created = true;
         video.pause();
         setProgress(0);
-        
+
         ScrollTrigger.create({
             trigger: triggerSel,
             start: 'top top',
             end: end,
             pin: pinSel,
             pinSpacing: true,
-            scrub: isMobile ? 0.3 : 1,
+            anticipatePin: 1,
+            scrub: isMobile ? 0.4 : 1.2,
             invalidateOnRefresh: true,
             onUpdate(self){
                 setProgress(self.progress);
@@ -45,15 +46,16 @@ function scrubVideo(video, triggerSel, pinSel, end){
             }
         });
     };
-    
+
     if(video.readyState >= 2) run();
     video.addEventListener('loadeddata', run, {once:true});
     video.addEventListener('loadedmetadata', run, {once:true});
     setTimeout(run, 2000);
 }
 
-scrubVideo(heroV, '#hero', '.hero-stage', '+=150%');
-scrubVideo(brewV, '#brew', '.brew-stage', '+=80%');
+/* Длинные пинны — пользователь успевает досмотреть видео */
+scrubVideo(heroV, '#hero', '.hero-stage', '+=280%');
+scrubVideo(brewV, '#brew', '.brew-stage', '+=180%');
 
 /* Плавающий индикатор */
 function makeSlidingIndicator(container, selector, opts = {}){
@@ -117,9 +119,9 @@ function makeSlidingIndicator(container, selector, opts = {}){
 const navIndicator  = makeSlidingIndicator(document.querySelector('.nav-pills'), '.nav-pill');
 const menuIndicator = makeSlidingIndicator(document.querySelector('.menu-tabs'), '.tab');
 
-/* Reveal on scroll — оптимизировано через batch */
+/* Reveal on scroll — батчем, без лагов */
 const reveals = gsap.utils.toArray('.reveal');
-const revealBatch = ScrollTrigger.batch(reveals, {
+ScrollTrigger.batch(reveals, {
     onEnter: batch => {
         gsap.from(batch, {
             opacity: 0,
@@ -127,10 +129,11 @@ const revealBatch = ScrollTrigger.batch(reveals, {
             duration: 0.7,
             ease: 'power3.out',
             stagger: 0.05,
-            force3D: true
+            force3D: true,
+            overwrite: true
         });
     },
-    start: 'top 85%',
+    start: 'top 88%',
     once: true
 });
 
@@ -138,7 +141,7 @@ const revealBatch = ScrollTrigger.batch(reveals, {
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     const c = t.dataset.cat;
     document.querySelectorAll('.dish').forEach(d=>d.classList.toggle('hide', c!=='all' && d.dataset.cat!==c));
-    setTimeout(() => ScrollTrigger.refresh(), 100);
+    setTimeout(() => ScrollTrigger.refresh(), 120);
 }));
 
 /* Scrollspy */
@@ -181,4 +184,5 @@ document.querySelector('.to-top').addEventListener('click',()=>{
 });
 
 window.addEventListener('load', ()=> ScrollTrigger.refresh());
-window.addEventListener('resize', () => ScrollTrigger.refresh());
+let rT;
+window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(()=>ScrollTrigger.refresh(), 150); });
