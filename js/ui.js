@@ -5,29 +5,37 @@ const heroV = document.getElementById('hero-video');
 const brewV = document.getElementById('brew-video');
 const cue = document.querySelector('.scroll-cue');
 
-const TRIM = 0.06;
+const TRIM = 0.08;
+const isMobile = window.innerWidth <= 768;
 
 function scrubVideo(video, triggerSel, pinSel, end){
     if(!video) return;
     let created = false;
+    let lastTime = 0;
+    
     const setProgress = p => {
         if(!video.duration || isNaN(video.duration)) return;
         const t = (TRIM + p * (1 - TRIM * 2)) * video.duration;
-        if(isFinite(t)) video.currentTime = t;
+        if(isFinite(t) && Math.abs(t - lastTime) > 0.05){
+            lastTime = t;
+            video.currentTime = t;
+        }
     };
+    
     const run = () => {
         if(created) return;
         if(!video.duration || isNaN(video.duration)) return;
         created = true;
         video.pause();
         setProgress(0);
+        
         ScrollTrigger.create({
             trigger: triggerSel,
             start: 'top top',
             end: end,
             pin: pinSel,
             pinSpacing: true,
-            scrub: 1,
+            scrub: isMobile ? 0.3 : 1,
             invalidateOnRefresh: true,
             onUpdate(self){
                 setProgress(self.progress);
@@ -37,13 +45,15 @@ function scrubVideo(video, triggerSel, pinSel, end){
             }
         });
     };
-    if(video.readyState >= 1) run();
+    
+    if(video.readyState >= 2) run();
+    video.addEventListener('loadeddata', run, {once:true});
     video.addEventListener('loadedmetadata', run, {once:true});
-    setTimeout(run, 1500);
+    setTimeout(run, 2000);
 }
 
-scrubVideo(heroV, '#hero', '.hero-stage', '+=200%');
-scrubVideo(brewV, '#brew', '.brew-stage', '+=100%');
+scrubVideo(heroV, '#hero', '.hero-stage', '+=150%');
+scrubVideo(brewV, '#brew', '.brew-stage', '+=80%');
 
 /* Плавающий индикатор */
 function makeSlidingIndicator(container, selector, opts = {}){
@@ -71,7 +81,8 @@ function makeSlidingIndicator(container, selector, opts = {}){
             height: eRect.height,
             duration: immediate || reducedMotion ? 0 : duration,
             ease: immediate || reducedMotion ? 'none' : ease,
-            overwrite: true
+            overwrite: true,
+            force3D: true
         });
     };
 
@@ -106,17 +117,28 @@ function makeSlidingIndicator(container, selector, opts = {}){
 const navIndicator  = makeSlidingIndicator(document.querySelector('.nav-pills'), '.nav-pill');
 const menuIndicator = makeSlidingIndicator(document.querySelector('.menu-tabs'), '.tab');
 
-/* Reveal on scroll — работает на всех устройствах */
-gsap.utils.toArray('.reveal').forEach(el=>{
-    gsap.from(el,{opacity:0,y:28,duration:.9,ease:'power3.out',
-        scrollTrigger:{trigger:el,start:'top 85%'}});
+/* Reveal on scroll — оптимизировано через batch */
+const reveals = gsap.utils.toArray('.reveal');
+const revealBatch = ScrollTrigger.batch(reveals, {
+    onEnter: batch => {
+        gsap.from(batch, {
+            opacity: 0,
+            y: 28,
+            duration: 0.7,
+            ease: 'power3.out',
+            stagger: 0.05,
+            force3D: true
+        });
+    },
+    start: 'top 85%',
+    once: true
 });
 
 /* Табы меню */
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     const c = t.dataset.cat;
     document.querySelectorAll('.dish').forEach(d=>d.classList.toggle('hide', c!=='all' && d.dataset.cat!==c));
-    setTimeout(() => ScrollTrigger.refresh(), 50);
+    setTimeout(() => ScrollTrigger.refresh(), 100);
 }));
 
 /* Scrollspy */
