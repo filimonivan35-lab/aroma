@@ -151,7 +151,8 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
     .nav-cta{display:none}
     .nav-pills{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-left:.5rem;padding-right:.5rem}
     .nav-pills::-webkit-scrollbar{display:none}
-    .menu-tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+    /* Табы меню: БЕЗ рамки, без фона-пилюли */
+    .menu-tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start;border:0;background:transparent;padding:.4rem 0;gap:.5rem}
     .menu-tabs::-webkit-scrollbar{display:none}
     .menu-grid{grid-template-columns:1fr}
     .gallery-grid{grid-template-columns:1fr}
@@ -161,14 +162,8 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
     .about-stats{gap:1.5rem}
     .hero-stage,.brew-stage{min-height:100vh}
     .foot-cols{grid-template-columns:1fr 1fr}
-    
-    /* Видео на мобильном — показываем целиком без обрезки */
+    /* Видео целиком без обрезки */
     .hero-video,.brew-video{object-fit:contain;background:var(--bg)}
-    
-    /* Scroll-snap для мобильных */
-    html{scroll-snap-type:y mandatory}
-    .section{scroll-snap-align:start}
-    .hero,.brew{scroll-snap-align:none} /* отключаем для pinned секций */
 }
 
 @media(max-width:480px){

@@ -107,13 +107,11 @@ function makeSlidingIndicator(container, selector, opts = {}){
 const navIndicator  = makeSlidingIndicator(document.querySelector('.nav-pills'), '.nav-pill');
 const menuIndicator = makeSlidingIndicator(document.querySelector('.menu-tabs'), '.tab');
 
-/* Reveal on scroll — отключаем на мобильном, чтобы не дергалось */
-if(window.innerWidth > 768){
-    gsap.utils.toArray('.reveal').forEach(el=>{
-        gsap.from(el,{opacity:0,y:28,duration:.9,ease:'power3.out',
-            scrollTrigger:{trigger:el,start:'top 85%'}});
-    });
-}
+/* Reveal on scroll — работает на всех устройствах */
+gsap.utils.toArray('.reveal').forEach(el=>{
+    gsap.from(el,{opacity:0,y:28,duration:.9,ease:'power3.out',
+        scrollTrigger:{trigger:el,start:'top 85%'}});
+});
 
 /* Табы меню */
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
