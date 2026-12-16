@@ -21,12 +21,11 @@ function scrubVideo(video, triggerSel, pinSel, end){
         created = true;
         video.pause();
         setProgress(0);
-        const desktop = window.matchMedia('(min-width:769px)').matches;
         ScrollTrigger.create({
             trigger: triggerSel,
-            start: desktop ? 'top top' : 'top 80%',
-            end: desktop ? end : 'bottom bottom',
-            pin: desktop ? pinSel : false,
+            start: 'top top',
+            end: end,
+            pin: pinSel,
             pinSpacing: true,
             scrub: 1,
             invalidateOnRefresh: true,
@@ -117,6 +116,7 @@ gsap.utils.toArray('.reveal').forEach(el=>{
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     const c = t.dataset.cat;
     document.querySelectorAll('.dish').forEach(d=>d.classList.toggle('hide', c!=='all' && d.dataset.cat!==c));
+    setTimeout(() => ScrollTrigger.refresh(), 50);
 }));
 
 /* Scrollspy */
@@ -159,3 +159,4 @@ document.querySelector('.to-top').addEventListener('click',()=>{
 });
 
 window.addEventListener('load', ()=> ScrollTrigger.refresh());
+window.addEventListener('resize', () => ScrollTrigger.refresh());
