@@ -126,8 +126,22 @@ h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5vw,4.5rem);line
 /* REVEAL */
 .reveal{opacity:1;transform:none}
 
-/* INDIKATOR */
-.indicator{position:absolute;top:0;left:0;width:0;height:0;border-radius:999px;background:var(--gold);pointer-events:none;z-index:0;will-change:transform,width,height}
+/* INDIKATOR — капля с золотым свечением */
+.indicator{
+    position:absolute; top:0; left:0; width:0; height:0;
+    border-radius:999px;
+    background:linear-gradient(180deg,var(--gold),var(--gold-soft));
+    box-shadow:0 0 16px rgba(212,162,74,.45), inset 0 1px 0 rgba(255,255,255,.15);
+    pointer-events:none; z-index:0;
+    will-change:top,left,width,height;
+}
+
+/* VIDEO SCRUB — блокируем случайный запуск по тапу */
+.video-scrub{
+    pointer-events:none;
+    user-select:none;
+    -webkit-user-select:none;
+}
 
 /* АДАПТИВ */
 @media(min-width:1440px){

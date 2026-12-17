@@ -6,13 +6,12 @@ const brewV = document.getElementById('brew-video');
 const cue = document.querySelector('.scroll-cue');
 
 /**
- * Надежная функция для скраббинга видео
- * Решает проблемы с iOS, задержкой метаданных и дерганьем
+ * Надёжная функция для скраббинга видео
+ * Решает проблемы с iOS, задержкой метаданных и дёрганьем
  */
 function scrubVideo(video, triggerSel, pinSel, end) {
     if (!video) return;
 
-    // Принудительно начинаем загрузку метаданных
     video.load();
 
     let isInitialized = false;
@@ -20,8 +19,7 @@ function scrubVideo(video, triggerSel, pinSel, end) {
 
     const initScrub = () => {
         if (isInitialized) return;
-        
-        // Проверяем, что длительность доступна и это не Infinity (бывает при стриминге)
+
         if (!video.duration || isNaN(video.duration) || video.duration === Infinity) {
             console.warn(`Video duration not ready for ${triggerSel}. Retrying...`);
             return;
@@ -29,16 +27,13 @@ function scrubVideo(video, triggerSel, pinSel, end) {
 
         isInitialized = true;
 
-        // iOS Unlock Trick: заставляем браузер "разрешить" управление видео
+        // iOS Unlock Trick
         video.muted = true;
         video.playsInline = true;
         video.play().then(() => {
             video.pause();
-        }).catch(() => {
-            // Игнорируем ошибки автовоспроизведения, так как видео уже muted
-        });
+        }).catch(() => {});
 
-        // Создаем ScrollTrigger
         scrollTriggerInstance = ScrollTrigger.create({
             trigger: triggerSel,
             start: 'top top',
@@ -46,25 +41,19 @@ function scrubVideo(video, triggerSel, pinSel, end) {
             pin: pinSel,
             pinSpacing: true,
             anticipatePin: 1,
-            scrub: 0.5, // Более плавное значение для всех устройств
+            scrub: 0.5,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
                 if (!video.duration) return;
-                
-                // Рассчитываем целевое время
+
                 const targetTime = self.progress * video.duration;
-                
-                // Обновляем currentTime только если разница существенна (> 0.05 сек)
-                // Это предотвращает избыточные вызовы и дерганье
+
                 if (Math.abs(targetTime - video.currentTime) > 0.05) {
                     try {
                         video.currentTime = targetTime;
-                    } catch (e) {
-                        // Игнорируем ошибки установки времени (например, если буфер не дошел)
-                    }
+                    } catch (e) {}
                 }
 
-                // Скрываем подсказку скролла на hero-секции
                 if (triggerSel === '#hero' && cue) {
                     cue.classList.toggle('hidden', self.progress > 0.05);
                 }
@@ -72,39 +61,31 @@ function scrubVideo(video, triggerSel, pinSel, end) {
         });
     };
 
-    // Попытка инициализации сразу, если данные уже есть
     if (video.readyState >= 2) {
         initScrub();
     } else {
-        // Ждем загрузки метаданных
         video.addEventListener('loadedmetadata', initScrub, { once: true });
-        
-        // Fallback: если метаданные не загрузились через 3 секунды, 
-        // мы не вешаем скрабб, чтобы не сломать скролл пользователя навсегда
+
         setTimeout(() => {
             if (!isInitialized) {
                 console.warn(`Video init timeout for ${triggerSel}. Falling back to normal scroll.`);
-                // Можно добавить класс, чтобы показать статичную картинку вместо видео
             }
         }, 3000);
     }
 
-    // Очистка при уничтожении (хорошая практика)
     return () => {
         if (scrollTriggerInstance) scrollTriggerInstance.kill();
     };
 }
 
-// Инициализация видео с запасом длины пина для комфортного просмотра
 scrubVideo(heroV, '#hero', '.hero-stage', '+=280%');
 scrubVideo(brewV, '#brew', '.brew-stage', '+=180%');
 
 
 /* =========================================
-   ОСТАЛЬНАЯ ЛОГИКА ИНТЕРФЕЙСА
+   ПЛАВАЮЩИЙ ИНДИКАТОР (КАПЛЯ)
    ========================================= */
 
-/* Плавающий индикатор */
 function makeSlidingIndicator(container, selector, opts = {}) {
     if (!container) return null;
     const ind = document.createElement('div');
@@ -124,7 +105,7 @@ function makeSlidingIndicator(container, selector, opts = {}) {
         const scrollLeft = container.scrollLeft || 0;
         const top  = eRect.top  - cRect.top;
         const left = eRect.left - cRect.left + scrollLeft;
-        
+
         gsap.to(ind, {
             top, left,
             width:  eRect.width,
@@ -156,11 +137,10 @@ function makeSlidingIndicator(container, selector, opts = {}) {
         const active = container.querySelector(`${selector}.active`);
         if (active) moveTo(active, true);
     };
-    
+
     window.addEventListener('resize', onResize);
     container.addEventListener('scroll', onResize, { passive: true });
 
-    // Небольшая задержка для гарантии отрисовки
     requestAnimationFrame(() => setTimeout(update, 100));
 
     return { update, moveTo };
@@ -169,11 +149,15 @@ function makeSlidingIndicator(container, selector, opts = {}) {
 const navIndicator  = makeSlidingIndicator(document.querySelector('.nav-pills'), '.nav-pill');
 const menuIndicator = makeSlidingIndicator(document.querySelector('.menu-tabs'), '.tab');
 
-/* Reveal on scroll — батчем, без лагов */
+
+/* =========================================
+   REVEAL ON SCROLL
+   ========================================= */
+
 const reveals = gsap.utils.toArray('.reveal');
 ScrollTrigger.batch(reveals, {
     onEnter: batch => {
-        gsap.fromTo(batch, 
+        gsap.fromTo(batch,
             { opacity: 0, y: 28 },
             {
                 opacity: 1,
@@ -190,18 +174,25 @@ ScrollTrigger.batch(reveals, {
     once: true
 });
 
-/* Табы меню */
+
+/* =========================================
+   ТАБЫ МЕНЮ
+   ========================================= */
+
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
     const c = t.dataset.cat;
     document.querySelectorAll('.dish').forEach(d => {
         const shouldHide = c !== 'all' && d.dataset.cat !== c;
         d.classList.toggle('hide', shouldHide);
     });
-    // Обновляем ScrollTrigger после изменения DOM
     setTimeout(() => ScrollTrigger.refresh(), 150);
 }));
 
-/* Scrollspy для навигации */
+
+/* =========================================
+   SCROLLSPY НАВИГАЦИИ
+   ========================================= */
+
 const secs = [...document.querySelectorAll('.section[id]')];
 const pills = [...document.querySelectorAll('.nav-pill')];
 
@@ -224,7 +215,11 @@ function setActivePill(id) {
     }
 }
 
-/* Плавный скролл по якорям */
+
+/* =========================================
+   ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ
+   ========================================= */
+
 document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
         const href = a.getAttribute('href');
@@ -242,9 +237,15 @@ document.querySelector('.to-top')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-/* Глобальный рефреш при загрузке и ресайзе */
+
+/* =========================================
+   ГЛОБАЛЬНЫЙ РЕФРЕШ
+   ========================================= */
+
 window.addEventListener('load', () => {
     ScrollTrigger.refresh();
+    navIndicator?.update();
+    menuIndicator?.update();
 });
 
 let resizeTimer;
